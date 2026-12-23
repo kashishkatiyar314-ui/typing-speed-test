@@ -19,3 +19,10 @@ const text='Learning a little every day can build skills that once seemed diffic
  const oldFinish=finish;finish=function(){oldFinish();const item={wpm:wpmEl.textContent,accuracy:accEl.textContent,date:new Date().toISOString()};history.unshift(item);history.splice(5);localStorage.setItem(key,JSON.stringify(history));draw();};
  draw();
 })();
+
+(function(){
+ const key='typing-test-dark-theme',button=document.createElement('button');button.type='button';button.className='theme-toggle';button.textContent='Toggle dark theme';document.querySelector('#reset').insertAdjacentElement('afterend',button);
+ const css=document.createElement('style');css.textContent='body.typing-dark{background:#111827;color:#e5e7eb}body.typing-dark .panel,body.typing-dark .attempt-history,body.typing-dark .best-score{background:#1f2937;color:#e5e7eb}body.typing-dark #prompt{color:#e5e7eb}body.typing-dark input{background:#111827;color:#fff;border-color:#4b5563}.theme-toggle{margin:8px;padding:9px 12px;border-radius:8px;cursor:pointer}';document.head.append(css);
+ function apply(){const enabled=localStorage.getItem(key)==='true';document.body.classList.toggle('typing-dark',enabled);button.setAttribute('aria-pressed',String(enabled));}
+ button.addEventListener('click',()=>{localStorage.setItem(key,String(localStorage.getItem(key)!=='true'));apply();});apply();
+})();

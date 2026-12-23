@@ -11,3 +11,9 @@
 
 ## Data note
 Personal best and recent attempts are saved locally in the current browser.
+
+## Verify dark theme preference
+
+- Toggle the dark theme and confirm the page colors change.
+- Reload the page and confirm the selected theme is retained.
+- Toggle it off and confirm the normal theme returns.

@@ -11,3 +11,11 @@ const text='Learning a little every day can build skills that once seemed diffic
   copy.addEventListener('click',async()=>{const result='Typing Speed Test: '+wpmEl.textContent+' WPM, accuracy '+accEl.textContent+'. Personal best: '+best+' WPM.';try{await navigator.clipboard.writeText(result);msg.textContent='Result copied to clipboard.';}catch{msg.textContent=result;}});
   const originalReset=reset;reset=function(){originalReset();copy.disabled=true;};
 })();
+(function(){
+ const key='typing-test-history',history=JSON.parse(localStorage.getItem(key)||'[]');
+ const box=document.createElement('section');box.className='attempt-history';box.innerHTML='<h3>Recent attempts</h3><ol id="attempts"></ol>';document.querySelector('.panel').append(box);
+ const css=document.createElement('style');css.textContent='.attempt-history{margin-top:24px;padding:16px;background:#f7f8ff;border-radius:12px}.attempt-history h3{margin-top:0}.attempt-history ol{padding-left:22px;color:#657394}';document.head.append(css);
+ function draw(){document.querySelector('#attempts').innerHTML=history.length?history.map(x=>'<li>'+x.wpm+' WPM · '+x.accuracy+' accuracy</li>').join(''):'<li>No completed attempts yet.</li>';}
+ const oldFinish=finish;finish=function(){oldFinish();const item={wpm:wpmEl.textContent,accuracy:accEl.textContent,date:new Date().toISOString()};history.unshift(item);history.splice(5);localStorage.setItem(key,JSON.stringify(history));draw();};
+ draw();
+})();
